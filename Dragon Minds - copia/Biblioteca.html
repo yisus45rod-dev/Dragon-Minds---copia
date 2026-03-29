@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="estilo_de_biblioteca.css">
+</head>
+
+<body>
+
+<canvas id="particulas"></canvas>
+
+<header>
+    <a href="index.html">
+        <img src="logo terminado.png" alt="Logo Dragon Minds" class="Logo">
+    </a>
+
+    <h1>Biblioteca</h1>
+
+    <div class="search-box">
+        <input type="text" 
+               placeholder="Buscar..." 
+               onkeyup="buscarArchivo()" 
+               id="buscador">
+    </div>
+</header>
+
+<div class="filtro">
+    <label>Filtrar:</label>
+    <select id="filtroTipo" onchange="filtrarArchivos()">
+        <option value="todos">Todos</option>
+        <option value="pdf">PDF</option>
+        <option value="word">Word</option>
+        <option value="imagen">Imagen</option>
+    </select>
+</div>
+
+<div class="barra-progreso">
+    <div id="progreso"></div>
+</div>
+
+<div class="contenedor">
+    <h2>Subir Archivo</h2>
+    <input type="file" id="archivo">
+    <button onclick="guardarArchivo()">Guardar</button>
+
+    <h2>Archivos Guardados</h2>
+    <ul id="listaArchivos"></ul>
+</div>
+
+<div class="contador">
+    Total de archivos: <span id="totalArchivos">0</span>
+</div>
+
+<div class="modal" id="miModal">
+    <div class="modal-contenido">
+        <h2>✅ Archivo guardado correctamente</h2>
+        <button onclick="cerrarModal()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+window.onload = function(){
+    const busqueda = localStorage.getItem("busqueda");
+
+    if(busqueda){
+        document.getElementById("buscador").value = busqueda;
+        buscarArchivo();
+    }
+
+    document.body.classList.add("fade-in");
+}
+</script>
+
+<script src="scriptbiblio.js"></script>
+
+</body>
+</html>

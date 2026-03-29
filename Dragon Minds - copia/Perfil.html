@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil - Dragon Minds</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    transition: all 0.2s ease;
+}
+
+:root{
+    --main-color:#c62828;
+}
+
+
+body{
+    background: radial-gradient(circle at top, #ff5252, #1a1a1a 70%);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    opacity:0;
+    transition:opacity 0.4s ease;
+}
+
+body.fade-in{
+    opacity:1;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1), transparent 40%);
+    animation:moveBg 12s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+
+.top-bar{
+    width:100%;
+    padding:20px 40px;
+}
+
+
+.logo img{
+    width:200px;
+    transition:0.3s;
+    filter: drop-shadow(0 0 5px #ff0000);
+}
+
+.logo img:hover{
+    transform:scale(1.1);
+    filter: drop-shadow(0 0 15px #ff0000)
+            drop-shadow(0 0 30px #ff0000);
+}
+
+
+.container{
+    width:450px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border-radius:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    padding:35px;
+    margin-bottom:60px;
+    animation:fadeIn 0.7s ease;
+}
+
+.container::before{
+    content:"Mi Perfil";
+    display:block;
+    font-size:26px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:25px;
+    color:var(--main-color);
+}
+
+
+.profile-pic-container{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.profile-pic{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--main-color);
+}
+
+.profile-pic:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px var(--main-color);
+}
+
+/* INPUTS */
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group i{
+    position:absolute;
+    top:50%;
+    left:12px;
+    transform:translateY(-50%);
+    color:#ccc;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:12px 12px 12px 40px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    background: rgba(255,255,255,0.1);
+    color:white;
+}
+
+.input-group textarea{
+    resize:none;
+    min-height:90px;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+    color:#ccc;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    box-shadow:0 0 10px rgba(255,0,0,0.5);
+}
+
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#ff5252,#b71c1c);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 20px rgba(255,82,82,0.7);
+}
+
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo terminado.png" alt="Logo">
+        </a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="profile-pic-container">
+        <img src="https://via.placeholder.com/140" id="profileImage" class="profile-pic">
+        <div style="margin-top:10px;">
+            <input type="file" id="imageUpload" accept="image/*">
+        </div>
+    </div>
+
+    <form>
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" placeholder="Nombre completo" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input type="email" placeholder="Correo electrónico" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-phone"></i>
+            <input type="text" placeholder="Teléfono">
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-pen"></i>
+            <textarea placeholder="Descripción o biografía"></textarea>
+        </div>
+
+        <button type="submit">Guardar Perfil</button>
+    </form>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+    document.body.classList.add("fade-in");
+});
+
+document.getElementById("imageUpload").addEventListener("change", function(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById("profileImage").src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+});
+</script>
+
+</body>
+</html>

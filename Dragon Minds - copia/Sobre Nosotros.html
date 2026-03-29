@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Nosotros</title>
+    <link rel="stylesheet" href="estilo_sobrenosotros.css">
+</head>
+<body>
+
+<header class="encabezado">
+    <a href="index.html">
+        <img src="logo terminado.png" alt="Logo Dragon Minds" class="logo">
+    </a>
+    <h1 class="titulo-header">Sobre Nosotros</h1>
+</header>
+
+<div class="quienes-somos">
+    <h1>¿Quiénes somos?</h1>
+    <p>
+        Somos un proyecto educativo digital enfocado en apoyar estudiantes de bachillerato en su proceso
+        de aprendizaje. Nuestro objetivo es facilitar la resolución de dudas académicas y brindar orientación
+        de manera rápida, clara y accesible.
+    </p>
+</div>
+
+<div class="contenedor-cards">
+
+    <div class="card">
+        <img src="hugitogood.jpg" alt="Tutorías personalizadas">
+        <h3>Tutorías Personalizadas</h3>
+        <p>Clases adaptadas a tu nivel y ritmo de aprendizaje.</p>
+    </div>
+
+    <div class="card">
+        <img src="jesus.jpeg" alt="Material digital">
+        <h3>Material Digital</h3>
+        <p>Acceso a recursos, guías y biblioteca virtual.</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" alt="Soporte constante">
+        <h3>Soporte Constante</h3>
+        <p>Acompañamiento académico en todo momento.</p>
+    </div>
+
+</div>
+
+<div class="mision-vision">
+
+    <div>
+        <h2>Misión</h2>
+        <p>
+            Brindar a los estudiantes de bachillerato una plataforma digital integral que facilite la resolución
+            de dudas académicas de manera rápida, organizada y accesible.
+        </p>
+    </div>
+
+    <div>
+        <h2>Visión</h2>
+        <p>
+            Ser una plataforma educativa digital de referencia que transforme el aprendizaje tradicional
+            mediante herramientas tecnológicas.
+        </p>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("fade-in");
+
+    const elementos = document.querySelectorAll(".card");
+
+    const mostrar = () => {
+        elementos.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if(top < window.innerHeight - 50){
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0)";
+            }
+        });
+    };
+
+    window.addEventListener("scroll", mostrar);
+    mostrar();
+});
+</script>
+
+</body>
+</html>

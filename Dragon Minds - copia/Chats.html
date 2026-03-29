@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Rojo Pro</title>
+
+<style>
+:root{
+    --main-color:#e53935;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    transition: all 0.2s ease;
+}
+
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: radial-gradient(circle at top, #ff5252, #1a1a1a 70%);
+    overflow:hidden;
+    color:white;
+    opacity:0;
+    transition:opacity 0.4s ease;
+}
+
+body.fade-in{
+    opacity:1;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1), transparent 40%);
+    animation:moveBg 12s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+
+.app-container{
+    width:950px;
+    height:620px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(25px);
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    display:flex;
+    overflow:hidden;
+}
+
+
+.contacts{
+    width:260px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px);
+    padding:20px;
+}
+
+.logo img{
+    width:180px;
+    filter: drop-shadow(0 0 5px red);
+}
+
+.logo img:hover{
+    transform:scale(1.1);
+    filter: drop-shadow(0 0 20px red);
+}
+
+.contact{
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:12px;
+    background:rgba(255,255,255,0.1);
+    cursor:pointer;
+}
+
+.contact:hover{
+    background:rgba(255,255,255,0.2);
+    transform:translateX(5px);
+}
+
+.contact.active{
+    background:var(--main-color);
+}
+
+.chat-container{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:rgba(0,0,0,0.5);
+}
+
+
+.chat-header{
+    background: linear-gradient(90deg,#ff1744,#d50000);
+    padding:15px;
+    font-weight:bold;
+}
+
+
+.chat-box{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+.message{
+    max-width:70%;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:15px;
+    font-size:14px;
+    animation:fadeIn 0.3s ease;
+}
+
+.sent{
+    align-self:flex-end;
+    background:#ff1744;
+    color:white;
+    box-shadow:0 0 10px rgba(255,23,68,0.5);
+}
+
+.received{
+    align-self:flex-start;
+    background:rgba(255,255,255,0.2);
+}
+
+
+.chat-input{
+    display:flex;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+.chat-input input{
+    flex:1;
+    padding:14px;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+}
+
+.chat-input input::placeholder{
+    color:#ccc;
+}
+
+.chat-input button{
+    background:var(--main-color);
+    color:white;
+    border:none;
+    padding:14px 25px;
+    cursor:pointer;
+}
+
+.chat-input button:hover{
+    background:#b71c1c;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+<div class="contacts">
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo terminado.png">
+        </a>
+    </div>
+
+    <h3>Contactos</h3>
+
+    <div class="contact active">Profesor Matemáticas</div>
+    <div class="contact">Profesor Química</div>
+    <div class="contact">Profesor Taller</div>
+    <div class="contact">Compañero Tutor</div>
+</div>
+
+<div class="chat-container">
+
+    <div class="chat-header" id="chatTitle">
+        💬 Profesor Matemáticas
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message received">Nueva conversación 👋</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Escribe un mensaje...">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+    document.body.classList.add("fade-in");
+});
+</script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD786rrUbeAMyeFKOyAO7-XquB0Wni7RpU",
+  authDomain: "desarollo-de-orientacion.firebaseapp.com",
+  projectId: "desarollo-de-orientacion",
+  storageBucket: "desarollo-de-orientacion.firebasestorage.app",
+  messagingSenderId: "698713334178",
+  appId: "1:698713334178:web:06ef2bc82c5232632b52fb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let chatActual = "matematicas";
+
+const contactos = document.querySelectorAll(".contact");
+
+contactos.forEach((contacto, index) => {
+    contacto.addEventListener("click", () => {
+        contactos.forEach(c => c.classList.remove("active"));
+        contacto.classList.add("active");
+
+        document.getElementById("chatTitle").textContent = "💬 " + contacto.textContent;
+
+        const chats = ["matematicas", "quimica", "taller", "tutor"];
+        chatActual = chats[index];
+
+        cargarMensajes();
+    });
+});
+
+window.sendMessage = async function(){
+    const input = document.getElementById("messageInput");
+
+    if(input.value.trim() !== ""){
+        await addDoc(collection(db, "mensajes"), {
+            texto: input.value,
+            usuario: "user1",
+            tiempo: Date.now(),
+            chat: chatActual
+        });
+        input.value="";
+    }
+}
+
+function cargarMensajes(){
+    const q = query(collection(db, "mensajes"), orderBy("tiempo"));
+
+    onSnapshot(q, (snapshot) => {
+        const chatBox = document.getElementById("chatBox");
+        chatBox.innerHTML = "";
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            if(data.chat !== chatActual) return;
+
+            const msg = document.createElement("div");
+            msg.classList.add("message");
+
+            if(data.usuario === "user1"){
+                msg.classList.add("sent");
+            } else {
+                msg.classList.add("received");
+            }
+
+            msg.textContent = data.texto;
+            chatBox.appendChild(msg);
+        });
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+
+document.getElementById("messageInput")
+.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+});
+
+cargarMensajes();
+
+</script>
+
+</body>
+</html>
